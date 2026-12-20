@@ -320,7 +320,7 @@ const Login = () => {
             {/* Demo Account Info */}
             <div className="mt-6 rounded-lg bg-muted p-4">
               <p className="text-center text-sm text-muted-foreground">
-                <strong>Seeded admin:</strong> kiranshetty@gmail.com / 12345678
+                <strong>Seeded admin:</strong> hawlaaevant@gmail.com / 12345678
                 <br />
                 <strong>Seeded cashier (when a branch exists):</strong> cashier@gmail.com / 12345678
                 <br />
