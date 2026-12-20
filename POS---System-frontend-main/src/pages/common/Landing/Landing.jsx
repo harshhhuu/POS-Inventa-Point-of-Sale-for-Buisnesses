@@ -10,6 +10,7 @@ import WhyChooseUsSection from "./WhyChooseUsSection";
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import FeatureComparisonSection from "./FeatureComparisonSection";
 import { useReveal } from "@/hooks/useReveal";
+import { useLenis } from "@/hooks/useLenis";
 
 function RevealBlock({ id, children }) {
   const { ref, isVisible } = useReveal();
@@ -25,6 +26,8 @@ function RevealBlock({ id, children }) {
 }
 
 function Landing() {
+  useLenis();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />

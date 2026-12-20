@@ -18,24 +18,28 @@ const ContactSection = () => {
               </p>
             </div>
             
-            <div className="bg-white rounded-xl p-6 shadow-lg">
+            <div className="bg-card text-card-foreground border border-border rounded-xl p-6 shadow-lg">
               <form>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1">Full Name</label>
                     <input 
                       type="text" 
                       id="name" 
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900" 
+                      name="name"
+                      autoComplete="name"
+                      className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
                       placeholder="Your name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1">Email Address</label>
                     <input 
                       type="email" 
                       id="email" 
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900" 
+                      name="email"
+                      autoComplete="email"
+                      className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
                       placeholder="you@example.com"
                     />
                   </div>
@@ -43,30 +47,35 @@ const ContactSection = () => {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-1">Phone Number</label>
                     <input 
                       type="tel" 
                       id="phone" 
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900" 
+                      name="phone"
+                      autoComplete="tel"
+                      className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
                       placeholder="+91 98765 43210"
                     />
                   </div>
                   <div>
-                    <label htmlFor="business" className="block text-sm font-medium text-gray-700 mb-1">Business Name</label>
+                    <label htmlFor="business" className="block text-sm font-medium text-foreground mb-1">Business Name</label>
                     <input 
                       type="text" 
                       id="business" 
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900" 
+                      name="business"
+                      autoComplete="organization"
+                      className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
                       placeholder="Your business name"
                     />
                   </div>
                 </div>
                 
                 <div className="mb-4">
-                  <label htmlFor="interest" className="block text-sm font-medium text-gray-700 mb-1">I'm interested in</label>
+                  <label htmlFor="interest" className="block text-sm font-medium text-foreground mb-1">I'm interested in</label>
                   <select 
                     id="interest" 
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900"
+                    name="interest"
+                    className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
                   >
                     <option value="">Select an option</option>
                     <option value="demo">Scheduling a demo</option>
@@ -77,11 +86,12 @@ const ContactSection = () => {
                 </div>
                 
                 <div className="mb-6">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1">Message</label>
                   <textarea 
                     id="message" 
+                    name="message"
                     rows="4" 
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-gray-900" 
+                    className="w-full px-4 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" 
                     placeholder="Tell us about your business needs"
                   ></textarea>
                 </div>
