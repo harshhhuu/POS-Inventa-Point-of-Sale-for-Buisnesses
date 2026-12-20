@@ -1,22 +1,6 @@
-import { Button } from "@/components/ui/button";
-import {
-  ShoppingCart,
-  BarChart3,
-  Users,
-  Shield,
-  FileText,
-  Store,
-  CheckCircle,
-  Play,
-  Star,
-  ArrowDown,
-} from "lucide-react";
 import Header from "./Header";
 import HeroSection from "./HeroSection";
-import TrustedLogos from "./TrustedLogos";
 import PricingCalculator from "./PricingCalculator";
-// import FeatureComparisonSection from './FeatureComparison'
-import TestimonialCarousel from "./TestimonialCarousel";
 import LiveDemoSection from "./LiveDemoSection";
 import FAQSection from "./FAQSection";
 import ContactSection from "./ContactSection";
@@ -25,47 +9,62 @@ import PricingSection from "./PricingSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 import KeyFeaturesSection from "./KeyFeaturesSection";
 import FeatureComparisonSection from "./FeatureComparisonSection";
+import { useReveal } from "@/hooks/useReveal";
+
+function RevealBlock({ id, children }) {
+  const { ref, isVisible } = useReveal();
+  return (
+    <div
+      id={id}
+      ref={ref}
+      className={`reveal-section ${isVisible ? "is-visible" : ""}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header / Navbar */}
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
 
-      {/* Hero Section */}
-      <HeroSection />
+      <main>
+        <HeroSection />
 
-      {/* Trusted Logos Section */}
-      <TrustedLogos />
+        <RevealBlock id="features">
+          <KeyFeaturesSection />
+        </RevealBlock>
 
-      {/* Key Features Section */}
-      <KeyFeaturesSection />
+        <RevealBlock>
+          <WhyChooseUsSection />
+        </RevealBlock>
 
-      {/* Why Choose Us Section */}
-      <WhyChooseUsSection />
+        <RevealBlock id="demo">
+          <LiveDemoSection />
+        </RevealBlock>
 
-      {/* Live Demo Section */}
-      <LiveDemoSection />
+        <RevealBlock id="pricing">
+          <PricingSection />
+        </RevealBlock>
 
-      {/* Testimonials Section */}
-      <TestimonialCarousel />
+        <RevealBlock>
+          <PricingCalculator />
+        </RevealBlock>
 
-      {/* Pricing Section */}
-      <PricingSection />
+        <RevealBlock>
+          <FeatureComparisonSection />
+        </RevealBlock>
 
-      {/*<PricingCalculator /> */}
-      <PricingCalculator />
+        <RevealBlock id="faq">
+          <FAQSection />
+        </RevealBlock>
 
-      {/* Feature Comparison Section */}
-      <FeatureComparisonSection />
+        <RevealBlock id="contact">
+          <ContactSection />
+        </RevealBlock>
+      </main>
 
-      {/* FAQ Section */}
-      <FAQSection />
-
-      {/* Contact Section */}
-      <ContactSection id="contact" />
-
-      {/* Footer */}
       <Footer />
     </div>
   );

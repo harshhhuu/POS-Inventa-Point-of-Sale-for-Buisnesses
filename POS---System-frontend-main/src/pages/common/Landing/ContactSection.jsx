@@ -4,16 +4,7 @@ import { Phone, Mail, MapPin, Clock, ArrowRight, CheckCircle } from 'lucide-reac
 
 const ContactSection = () => {
   return (
-    <section className="py-16 bg-gradient-to-br from-primary to-primary-dark text-white overflow-hidden relative">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 z-0 opacity-10">
-        <div className="grid grid-cols-10 h-full">
-          {Array.from({ length: 100 }).map((_, i) => (
-            <div key={i} className="border-r border-t border-white"></div>
-          ))}
-        </div>
-      </div>
-      
+    <section className="py-16 bg-primary text-primary-foreground overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Contact Form */}
@@ -126,8 +117,8 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-medium mb-1">Email</p>
-                    <p className="opacity-90">sales@pospro.com</p>
-                    <p className="opacity-90">support@pospro.com</p>
+                    <p className="opacity-90">sales@inventapos.com</p>
+                    <p className="opacity-90">support@inventapos.com</p>
                   </div>
                 </div>
                 

@@ -53,16 +53,7 @@ const LiveDemoSection = () => {
   };
 
   return (
-    <section className="py-16 bg-gray-50 overflow-hidden relative">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 z-0 opacity-5">
-        <div className="grid grid-cols-20 h-full">
-          {Array.from({ length: 400 }).map((_, i) => (
-            <div key={i} className="border-r border-t border-gray-900"></div>
-          ))}
-        </div>
-      </div>
-      
+    <section className="py-16 bg-muted/30 overflow-hidden relative border-y border-border/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
