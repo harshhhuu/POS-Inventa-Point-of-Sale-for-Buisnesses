@@ -40,6 +40,47 @@ Inventa POS streamlines checkout billing, real-time branch inventory synchroniza
 
 ---
 
+## User Flow by Role
+
+```mermaid
+flowchart TD
+    Start(["Visitor / User"]) --> Landing["Landing Page (/)"]
+    Landing -->|"New Business"| Onboarding["Store Onboarding (/auth/onboarding)"]
+    Onboarding --> PendingApproval["Store Created (PENDING)"]
+    PendingApproval --> SuperAdminReview
+
+    Landing -->|"Existing User"| Login["Sign In (/auth/login)"]
+    Login --> RoleCheck{"Role Routing"}
+
+    %% Super Admin Flow
+    RoleCheck -->|"ROLE_ADMIN"| SuperAdmin["Super Admin Dashboard (/super-admin)"]
+    SuperAdmin --> SuperAdminReview["Review Pending Store Requests"]
+    SuperAdminReview -->|"Approve / Block"| StoreList["Manage All Stores & Subscriptions"]
+    StoreList --> PlatformStats["Platform KPIs & Registration Analytics"]
+
+    %% Store Admin Flow
+    RoleCheck -->|"ROLE_STORE_ADMIN"| StoreAdmin["Store Dashboard (/store)"]
+    StoreAdmin --> Branches["Create & Manage Branches"]
+    StoreAdmin --> Catalog["Manage Products & Categories"]
+    StoreAdmin --> StoreStaff["Assign Branch Managers & Staff"]
+    Branches --> StoreAnalytics["Store-Wide Sales & Reports"]
+
+    %% Branch Manager Flow
+    RoleCheck -->|"ROLE_STORE_MANAGER"| BranchMgr["Branch Dashboard (/branch)"]
+    BranchMgr --> Inventory["Manage Branch Inventory & Low Stock"]
+    BranchMgr --> BranchCashiers["Manage Branch Cashiers & Shifts"]
+    BranchMgr --> BranchOrders["Track Branch Orders & Refunds"]
+
+    %% Cashier Flow
+    RoleCheck -->|"ROLE_BRANCH_CASHIER"| Cashier["Cashier POS Terminal (/cashier)"]
+    Cashier --> AddItems["Search / Scan Products into Cart"]
+    AddItems --> Customer["Attach Customer & Loyalty Points"]
+    Customer --> Checkout["Calculate 18% GST & Pay (UPI / Card / Cash)"]
+    Checkout --> Receipt["Generate Receipt & Update Inventory"]
+```
+
+---
+
 ## Tech Stack
 
 ### Backend (`POS---System-main`)
