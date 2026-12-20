@@ -2,14 +2,22 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
 import { Store, Clock, TrendingUp, AlertTriangle } from "lucide-react";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
 import {
   getDashboardSummary,
   getStoreRegistrationStats,
   getStoreStatusDistribution
 } from "../../Redux Toolkit/features/adminDashboard/adminDashboardThunks";
+import { getAllStores } from "../../Redux Toolkit/features/store/storeThunks";
 
 const COLORS = ["#10b981", "#f59e0b", "#ef4444"];
+
+const TOOLTIP_STYLE = {
+  backgroundColor: "var(--popover)",
+  borderColor: "var(--border)",
+  borderRadius: "0.5rem",
+  color: "var(--popover-foreground)",
+};
 
 const StatCard = ({ title, value, icon, description, trend }) => (
   <Card>
@@ -42,11 +50,13 @@ export default function Dashboard() {
     loading,
     error
   } = useSelector((state) => state.adminDashboard);
+  const { stores } = useSelector((state) => state.store);
 
   useEffect(() => {
     dispatch(getDashboardSummary());
     dispatch(getStoreRegistrationStats());
     dispatch(getStoreStatusDistribution());
+    dispatch(getAllStores());
   }, [dispatch]);
 
   // Prepare data for charts
@@ -57,11 +67,15 @@ export default function Dashboard() {
 
   const pieData = storeStatusDistribution
     ? [
-        { name: "Active", value: storeStatusDistribution.active, color: COLORS[0] },
-        { name: "Pending", value: storeStatusDistribution.pending, color: COLORS[1] },
-        { name: "Blocked", value: storeStatusDistribution.blocked, color: COLORS[2] },
-      ]
+        { name: "Active", value: storeStatusDistribution.active || 0, color: COLORS[0] },
+        { name: "Pending", value: storeStatusDistribution.pending || 0, color: COLORS[1] },
+        { name: "Blocked", value: storeStatusDistribution.blocked || 0, color: COLORS[2] },
+      ].filter((item) => item.value > 0)
     : [];
+
+  const recentStores = [...(stores || [])]
+    .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+    .slice(0, 5);
 
   return (
     <div className="space-y-6">
@@ -131,7 +145,12 @@ export default function Dashboard() {
                   tickFormatter={(value) => `${value}`}
                 />
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <Tooltip />
+                <Tooltip
+                  contentStyle={TOOLTIP_STYLE}
+                  itemStyle={{ color: "var(--popover-foreground)" }}
+                  labelStyle={{ color: "var(--popover-foreground)", fontWeight: 600 }}
+                  cursor={{ fill: "var(--muted)", opacity: 0.3 }}
+                />
                 <Bar
                   dataKey="stores"
                   fill="currentColor"
@@ -148,58 +167,80 @@ export default function Dashboard() {
             <CardTitle>Store Status Distribution</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={350}>
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            {pieData.length === 0 ? (
+              <div className="h-[350px] flex items-center justify-center text-sm text-muted-foreground">
+                No store status data yet.
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height={350}>
+                <PieChart>
+                  <Pie
+                    data={pieData}
+                    cx="50%"
+                    cy="45%"
+                    labelLine={false}
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    outerRadius={85}
+                    dataKey="value"
+                  >
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={TOOLTIP_STYLE}
+                    itemStyle={{ color: "var(--popover-foreground)" }}
+                  />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            )}
           </CardContent>
         </Card>
       </div>
 
-      {/* Recent Activity - still mock for now */}
+      {/* Recent Activity */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Activity</CardTitle>
+          <CardTitle>Recent Store Activity</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center gap-4 p-4 border rounded-lg">
-              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <div className="flex-1">
-                <p className="text-sm font-medium">New store "Zosh Mart" registered</p>
-                <p className="text-xs text-muted-foreground">2 minutes ago</p>
-              </div>
+          {recentStores.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-4 text-center">
+              No stores registered yet.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {recentStores.map((store) => {
+                const dotClass =
+                  store.status === "ACTIVE"
+                    ? "bg-emerald-500"
+                    : store.status === "PENDING"
+                    ? "bg-amber-500"
+                    : "bg-red-500";
+                return (
+                  <div
+                    key={store.id}
+                    className="flex items-center gap-4 p-3.5 border border-border rounded-lg"
+                  >
+                    <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`} />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-foreground truncate">
+                        {store.brand || `Store #${store.id}`}
+                        {store.storeType ? ` · ${store.storeType}` : ""}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Status: {store.status}
+                        {store.createdAt
+                          ? ` · Added ${new Date(store.createdAt).toLocaleDateString()}`
+                          : ""}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="flex items-center gap-4 p-4 border rounded-lg">
-              <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-              <div className="flex-1">
-                <p className="text-sm font-medium">Store "ABC Supermarket" pending approval</p>
-                <p className="text-xs text-muted-foreground">15 minutes ago</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 p-4 border rounded-lg">
-              <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-              <div className="flex-1">
-                <p className="text-sm font-medium">Store "XYZ Store" blocked for policy violation</p>
-                <p className="text-xs text-muted-foreground">1 hour ago</p>
-              </div>
-            </div>
-          </div>
+          )}
         </CardContent>
       </Card>
     </div>

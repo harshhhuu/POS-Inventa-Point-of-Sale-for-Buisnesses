@@ -86,10 +86,10 @@ const DashboardStats = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">{stat.title}</p>
+                <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
                 <h3 className="text-2xl font-bold mt-1">
                   {stat.loading ? (
-                    <div className="h-8 w-20 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-8 w-20 bg-muted rounded animate-pulse" />
                   ) : (
                     stat.value
                   )}
@@ -98,7 +98,7 @@ const DashboardStats = () => {
                   stat.change.startsWith('+') ? 'text-emerald-500' : 'text-red-500'
                 }`}>
                   {stat.loading ? (
-                    <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                    <span className="inline-block h-4 w-16 bg-muted rounded animate-pulse" />
                   ) : (
                     `${stat.change} from last month`
                   )}
