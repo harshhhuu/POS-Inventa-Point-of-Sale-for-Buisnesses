@@ -5,6 +5,9 @@ import com.zosh.modal.Branch;
 import com.zosh.modal.User;
 import com.zosh.repository.BranchRepository;
 import com.zosh.repository.UserRepository;
+import com.zosh.seed.HistoricalSeedService;
+import com.zosh.seed.SeedScenarioConfig;
+import com.zosh.seed.SeedVolume;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.data.domain.Sort;
@@ -18,6 +21,7 @@ public class DataInitializationComponent implements CommandLineRunner {
     private final UserRepository userRepository;
     private final BranchRepository branchRepository;
     private final PasswordEncoder passwordEncoder;
+    private final HistoricalSeedService historicalSeedService;
 
     private static final String SEED_CASHIER_EMAIL = "cashier@gmail.com";
     private static final String SEED_CASHIER_PASSWORD = "12345678";
@@ -25,7 +29,28 @@ public class DataInitializationComponent implements CommandLineRunner {
     @Override
     public void run(String... args) {
         initializeAdminUser();
+        seedCompactDemoData();
         initializeCashierUser();
+    }
+
+    private void seedCompactDemoData() {
+        SeedScenarioConfig demoConfig = SeedScenarioConfig.builder()
+                .volume(SeedVolume.SMALL)
+                .days(14)
+                .reset(false)
+                .randomSeed(2026L)
+                .includeShiftReports(true)
+                .enabled(true)
+                .storesCount(2)
+                .branchesCount(3)
+                .productsPerStore(5)
+                .customersCount(6)
+                .cashiersPerBranch(1)
+                .targetOrders(8)
+                .refundRate(0.125d)
+                .scenarioKey("demo:compact-30:v1")
+                .build();
+        historicalSeedService.seedHistoricalData(demoConfig);
     }
 
     private void initializeAdminUser() {

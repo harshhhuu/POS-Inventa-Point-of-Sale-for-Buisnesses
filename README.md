@@ -130,11 +130,23 @@ Open `http://localhost:5173/` in your browser. Vite automatically proxies `/api`
 
 ---
 
-## Seeded Accounts
+## Seeded Demo Data & Accounts
 
-On startup, `DataInitializationComponent` seeds:
+> **Note — Pre-Loaded Sample Data:** This website comes pre-populated with **~30 sample demo records** out of the box (seeded idempotently on backend startup via [`DataInitializationComponent`](POS---System-main/src/main/java/com/zosh/service/impl/DataInitializationComponent.java) and `HistoricalSeedService`, scenario key `demo:compact-30:v1`) so you can immediately explore dashboards, analytics, inventory, and checkout flows without manual setup.
+
+### Sample Data Included
+- **2 Demo Stores** (`Demo Retail 1`, `Demo Retail 2`, status `ACTIVE`)
+- **3 Branches** across the demo stores
+- **10 Products** with categories and branch-level inventory quantities
+- **6 Customers** with loyalty/purchase history
+- **8 Orders** (spanning the last 14 days) + sample refund & shift reports
+- **10 Role-Based Users** (Super Admin, Store Admins, Branch Managers, Cashiers)
+
+### Demo Login Credentials
 - **Super Admin (`ROLE_ADMIN`)**: `hawlaaevant@gmail.com` / `12345678`
-- **Demo Cashier (`ROLE_BRANCH_CASHIER`)**: `cashier@gmail.com` / `12345678` *(created automatically once at least one branch exists)*
+- **Store Admin (`ROLE_STORE_ADMIN`)**: `demo.store.admin.1@seed.local` / `12345678` (and `demo.store.admin.2@seed.local`)
+- **Branch Manager (`ROLE_STORE_MANAGER`)**: `bm1@seed.local` / `12345678` (through `bm3@seed.local`)
+- **Demo Cashier (`ROLE_BRANCH_CASHIER`)**: `cashier@gmail.com` / `12345678` (or `cashier.1.1@seed.local` / `12345678`)
 
 ---
 
