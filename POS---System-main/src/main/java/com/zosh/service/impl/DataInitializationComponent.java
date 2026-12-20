@@ -9,6 +9,7 @@ import com.zosh.seed.HistoricalSeedService;
 import com.zosh.seed.SeedScenarioConfig;
 import com.zosh.seed.SeedVolume;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,10 +27,15 @@ public class DataInitializationComponent implements CommandLineRunner {
     private static final String SEED_CASHIER_EMAIL = "cashier@gmail.com";
     private static final String SEED_CASHIER_PASSWORD = "12345678";
 
+    @Value("${app.seed-demo:false}")
+    private boolean seedDemo;
+
     @Override
     public void run(String... args) {
         initializeAdminUser();
-        seedCompactDemoData();
+        if (seedDemo) {
+            seedCompactDemoData();
+        }
         initializeCashierUser();
     }
 

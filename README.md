@@ -83,6 +83,10 @@ POS System/
 │       ├── Redux Toolkit/            # Slices & async thunks
 │       └── routes/                   # Role-guarded route definitions
 │
+├── scripts/
+│   ├── seed-demo-data.ps1            # Windows script to load ~30 sample demo records
+│   └── seed-demo-data.sh             # macOS/Linux script to load ~30 sample demo records
+│
 └── docs/
     └── screenshots/                  # Application screenshots
 ```
@@ -130,23 +134,40 @@ Open `http://localhost:5173/` in your browser. Vite automatically proxies `/api`
 
 ---
 
-## Seeded Demo Data & Accounts
+## Sample Demo Data (Opt-In Script)
 
-> **Note — Pre-Loaded Sample Data:** This website comes pre-populated with **~30 sample demo records** out of the box (seeded idempotently on backend startup via [`DataInitializationComponent`](POS---System-main/src/main/java/com/zosh/service/impl/DataInitializationComponent.java) and `HistoricalSeedService`, scenario key `demo:compact-30:v1`) so you can immediately explore dashboards, analytics, inventory, and checkout flows without manual setup.
+> **Clean by Default:** When you clone this repository and start the application normally, **no sample business data is pre-loaded** (only the default Super Admin account is initialized).
+>
+> To populate **~30 sample demo records** just for experiencing the dashboards, analytics, inventory, and checkout flows, run the provided demo seed script:
 
-### Sample Data Included
-- **2 Demo Stores** (`Demo Retail 1`, `Demo Retail 2`, status `ACTIVE`)
+### Run the Demo Data Script
+
+**Windows (PowerShell):**
+```powershell
+.\scripts\seed-demo-data.ps1 -DbUsername root -DbPassword your_mysql_password
+```
+
+**macOS / Linux:**
+```bash
+chmod +x scripts/seed-demo-data.sh
+DB_USERNAME=root DB_PASSWORD=your_mysql_password ./scripts/seed-demo-data.sh
+```
+
+*(You can also pass `--app.seed-demo=true` when starting the Spring Boot backend directly. Seeding is idempotent via scenario key `demo:compact-30:v1`, so running it multiple times will not duplicate records.)*
+
+### What the Script Inserts (~30 Records)
+- **2 Demo Stores** (`Demo Retail 1`, `Demo Retail 2`)
 - **3 Branches** across the demo stores
 - **10 Products** with categories and branch-level inventory quantities
 - **6 Customers** with loyalty/purchase history
-- **8 Orders** (spanning the last 14 days) + sample refund & shift reports
+- **8 Orders** (spanning the last 14 days) + sample shift reports & refund
 - **10 Role-Based Users** (Super Admin, Store Admins, Branch Managers, Cashiers)
 
-### Demo Login Credentials
-- **Super Admin (`ROLE_ADMIN`)**: `hawlaaevant@gmail.com` / `12345678`
-- **Store Admin (`ROLE_STORE_ADMIN`)**: `demo.store.admin.1@seed.local` / `12345678` (and `demo.store.admin.2@seed.local`)
-- **Branch Manager (`ROLE_STORE_MANAGER`)**: `bm1@seed.local` / `12345678` (through `bm3@seed.local`)
-- **Demo Cashier (`ROLE_BRANCH_CASHIER`)**: `cashier@gmail.com` / `12345678` (or `cashier.1.1@seed.local` / `12345678`)
+### Login Credentials
+- **Super Admin (`ROLE_ADMIN`)** *(always initialized)*: `hawlaaevant@gmail.com` / `12345678`
+- **Store Admin (`ROLE_STORE_ADMIN`)** *(after running demo script)*: `demo.store.admin.1@seed.local` / `12345678` (and `demo.store.admin.2@seed.local`)
+- **Branch Manager (`ROLE_STORE_MANAGER`)** *(after running demo script)*: `bm1@seed.local` / `12345678` (through `bm3@seed.local`)
+- **Demo Cashier (`ROLE_BRANCH_CASHIER`)** *(after running demo script)*: `cashier@gmail.com` / `12345678` (or `cashier.1.1@seed.local` / `12345678`)
 
 ---
 
